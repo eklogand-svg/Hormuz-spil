@@ -1,0 +1,127 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 48 48" fill="none" aria-label="Gennem Hormuz logo">
+          <path d="M10 9h28M14 18h20M18 29h12M22 39h4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path d="M8 24c8-6 24-6 32 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="eyebrow">Version 4 · nyhedsspil til browser</div>
+          <h1>Gennem Hormuz</h1>
+        </div>
+      </div>
+      <button class="theme-toggle" data-theme-toggle aria-label="Skift tema">🌙</button>
+    </header>
+
+    <main class="layout">
+
+      <!-- 1. Hvad handler spillet om – væg til væg -->
+      <section class="panel intro">
+        <div class="intro-tag">Aktuelt · maj 2026</div>
+        <h2 style="font-size:var(--text-lg);margin-bottom:var(--space-3)">Hvad handler spillet om?</h2>
+        <div class="intro-text">
+          <p>Hormuz-strædet er verdens vigtigste energikorridor. Hvert år passerer 20 % af al verdens oliehandel og 25 % af den globale LNG-handel igennem det smalle stræde mellem Iran og Oman.</p>
+          <p>Siden februar 2026 har strædet været effektivt lukket efter amerikanske og israelske angreb på Iran. Iran har angrebet handelsskibe, USA har indført en naval blokade af iranske havne, og over 150 skibe er strandet i Den Persiske Golf. Forsikringspræmier er steget til det 16-dobbelte af normalen.</p>
+          <p>I spillet styrer du et handelsskib, der forsøger at slippe igennem – og mærker i realtid, hvad blokader, boardinger, Trump-udmeldinger og olieprisudsving koster på bundlinjen.</p>
+        </div>
+      </section>
+
+      <!-- 2. Opsætning -->
+      <section class="panel intro">
+        <div class="eyebrow">Opsætning</div>
+        <div class="setup-grid">
+          <div class="setup-card">
+            <label>Antal spillere
+              <select id="playerCount">
+                <option value="2">2 spillere</option>
+                <option value="3">3 spillere</option>
+                <option value="4" selected>4 spillere</option>
+              </select>
+            </label>
+            <label>Sejrsmål
+              <select id="deliveryGoal">
+                <option value="2">2 leveringer</option>
+                <option value="3" selected>3 leveringer</option>
+                <option value="4">4 leveringer</option>
+              </select>
+            </label>
+          </div>
+          <div class="setup-card">
+            <div class="eyebrow">Spillernavne</div>
+            <div class="player-name-grid">
+              <label class="name-field"><span class="name-label"><span class="dot" style="background:var(--player-1)"></span>Spiller 1</span><input type="text" id="name1" maxlength="18" value="Spiller 1"></label>
+              <label class="name-field"><span class="name-label"><span class="dot" style="background:var(--player-2)"></span>Spiller 2</span><input type="text" id="name2" maxlength="18" value="Spiller 2"></label>
+              <label class="name-field"><span class="name-label"><span class="dot" style="background:var(--player-3)"></span>Spiller 3</span><input type="text" id="name3" maxlength="18" value="Spiller 3"></label>
+              <label class="name-field"><span class="name-label"><span class="dot" style="background:var(--player-4)"></span>Spiller 4</span><input type="text" id="name4" maxlength="18" value="Spiller 4"></label>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="primary-btn" id="newGameBtn">Start nyt spil</button>
+        </div>
+      </section>
+
+      <!-- 3. Markedsstatus – fuld bredde -->
+      <section class="panel">
+        <div class="eyebrow">Markedsstatus · live</div>
+        <div class="market-status" id="marketStatus"></div>
+      </section>
+
+      <!-- 4. Spilleplade med størrelsesmarkør -->
+      <div class="board-and-controls">
+        <div class="board-outer">
+          <div class="board-sizer">
+            <span>🗺️ Størrelse</span>
+            <input type="range" id="boardSizer" min="40" max="110" value="64" step="2">
+            <span id="boardSizeLabel">M</span>
+          </div>
+          <section class="board">
+            <div class="board-grid" id="boardGrid">
+              <article class="center-card" id="messageBoard">
+                <div class="eyebrow" id="messageEyebrow">Seneste hændelse</div>
+                <h2 id="messageTitle" style="font-size:var(--text-lg);margin:0">Klar til afgang</h2>
+                <p id="messageLead" class="muted" style="font-size:var(--text-sm);margin:0;max-width:28ch">Start et nyt spil for at begynde.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Terning – under brættet, i linje med hændelsesfeltet -->
+      <div class="turn-bar panel">
+        <div class="turn-bar-info">
+          <div class="player-name"><span class="dot" id="currentPlayerDot"></span><span id="currentPlayerName">–</span></div>
+          <div class="muted" id="turnHint" style="font-size:var(--text-sm)">Start spillet.</div>
+        </div>
+        <div class="turn-bar-actions">
+          <button class="roll-btn-big" id="rollBtn"><span class="dice-icon">🎲</span>Slå tur</button>
+          <button class="secondary-btn" id="restartBtn" style="min-height:44px;padding:0 var(--space-4);border-radius:999px">Nulstil</button>
+        </div>
+      </div>
+
+      <!-- 5. Stilling -->
+      <section class="panel">
+        <div class="eyebrow">Stilling</div>
+        <div class="scoreboard" id="scoreboard"></div>
+      </section>
+
+      <!-- 6. Flag og skibsprofil -->
+      <section class="panel">
+        <div class="eyebrow">Flag og skibsprofil</div>
+        <div class="log" id="identityPanel"></div>
+      </section>
+
+      <!-- 7. Hændelseslog -->
+      <section class="panel">
+        <div class="eyebrow">Hændelseslog</div>
+        <div class="log" id="log"></div>
+      </section>
+
+    </main>
+  </div>
